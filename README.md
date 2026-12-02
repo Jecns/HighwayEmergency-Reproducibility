@@ -45,12 +45,16 @@ regenerated for packaging; they are read-only copies of the frozen
 ## Spatial resource-location privacy release (2026-12-02)
 
 The row-level files `spatial/team_location_audit.csv` and
-`spatial/team_location_map.csv` have been removed from this release branch.
-They are replaced by `spatial/team_location_aggregate_public.json`, which
-retains only aggregate QA counts (47 audit records; 47 map records; 36
-matched and 11 non-matched or requiring review). It contains no team or
+`spatial/team_location_map.csv` have been removed from the current main
+branch. They are replaced by `spatial/team_location_aggregate_public.json`,
+which retains only aggregate QA counts (47 audit records; 47 map records;
+36 matched and 11 non-matched or requiring review). It contains no team or
 organisation names, coordinates, OSM node identifiers, snap distances, or
 row-level records. Small-cell categories are suppressed.
 
 The aggregate counts describe the inspected source files; they do not
 constitute field validation of team depots, coordinate datums, or road access.
+The commits predating this remediation remain in Git history. Therefore,
+the deleted row-level files may still be retrievable from historical commits;
+this change removes them from the current repository tree but does not purge
+Git history.
