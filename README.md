@@ -41,3 +41,16 @@ v4 rerun, the v4->v5 comparison, the field-comparison note and the
 20/20 provenance hash verification). Nothing in these directories was
 regenerated for packaging; they are read-only copies of the frozen
 2026-11-13 state (`FULL EXPERIMENT COMPLETE`).
+
+## Spatial resource-location privacy release (2026-12-02)
+
+The row-level files `spatial/team_location_audit.csv` and
+`spatial/team_location_map.csv` have been removed from this release branch.
+They are replaced by `spatial/team_location_aggregate_public.json`, which
+retains only aggregate QA counts (47 audit records; 47 map records; 36
+matched and 11 non-matched or requiring review). It contains no team or
+organisation names, coordinates, OSM node identifiers, snap distances, or
+row-level records. Small-cell categories are suppressed.
+
+The aggregate counts describe the inspected source files; they do not
+constitute field validation of team depots, coordinate datums, or road access.

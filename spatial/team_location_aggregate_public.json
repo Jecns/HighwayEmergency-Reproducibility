@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.2",
+  "title": "Aggregate-only summary of public spatial resource-location record QA",
+  "source_repository": "Jecns/HighwayEmergency-Reproducibility",
+  "source_files": {
+    "spatial/team_location_audit.csv": {
+      "git_blob_sha": "e9cb231c16cbab1c76123c7d706def5e18716394",
+      "rows": 47
+    },
+    "spatial/team_location_map.csv": {
+      "git_blob_sha": "9fa78eb61a2a92449f92461d2c24a4e555149cc7",
+      "rows": 47
+    }
+  },
+  "counts": {
+    "audit_records": 47,
+    "map_records": 47,
+    "audit_by_datum_status": {
+      "unknown": 47
+    },
+    "map_by_snap_status": {
+      "matched": 36,
+      "non_matched_or_requires_review": 11
+    }
+  },
+  "privacy": {
+    "contains_team_names": false,
+    "contains_organisation_names": false,
+    "contains_coordinates": false,
+    "contains_osm_node_ids": false,
+    "contains_snap_distances": false,
+    "contains_row_level_records": false,
+    "small_cell_policy": "All team-type distributions and all status or inclusion subgroups with fewer than five records are omitted; only status groups with at least five records are retained.",
+    "small_cell_suppression_applied": true,
+    "review_status": "aggregate_only_replacement_on_release_branch_pending_merge"
+  },
+  "limitations": [
+    "Counts describe the source CSVs at the time of inspection; they do not verify the accuracy of source coordinates or the existence of staffed depots.",
+    "Coordinate and road-access status are audit classifications, not field validation.",
+    "This aggregate summary replaces row-level public exposure on this release branch; the original CSVs are removed from this branch.",
+    "Team-type counts and status categories with fewer than five records are suppressed or merged into broader categories to reduce disclosure risk.",
+    "Coordinate-status and primary-candidate inclusion breakdowns are withheld because their small subgroups would disclose cells below five."
+  ]
+}
